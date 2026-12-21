@@ -1,0 +1,51 @@
+# Afterglow
+
+A band of light that runs around the edge of your Mac's screen, and its notch, in time with Spotify.
+
+![The glow moving around a MacBook screen](docs/glow.gif)
+
+- Listens to Spotify's own audio output, so notifications and videos don't set it off.
+- Stretches and thickens with the bass, and jumps forward on every beat.
+- Takes its colours from the album cover, or from a palette you pick.
+- Shows on your main display, lets clicks through, and disappears when the music stops.
+
+![Ember, Ice, Neon, Aurora, Rainbow and Moonlight](docs/palettes.png)
+
+*Both images are drawn by the app's own shader on a plain backdrop, with a made-up 120 BPM beat.*
+
+## Run it
+
+You need macOS 15 or later and Xcode.
+
+```sh
+git clone https://github.com/CryogenicPlanet/afterglow
+cd afterglow
+scripts/build.sh
+open dist/Afterglow.app
+```
+
+Play something in Spotify. The first time, macOS may ask to let Afterglow capture audio (for the beat)
+and control Spotify (to look up the album cover). Audio is analysed in memory and never saved.
+
+Colours, brightness and on/off are in the menu bar. Spotify has to be playing on this Mac: when it's
+casting to another device there is no audio here to follow.
+
+## How it works
+
+- `AppAudio.swift` taps Spotify with a Core Audio process tap, only while Spotify is playing.
+- `BeatAnalyzer.swift` turns the last 2048 samples into bass, mid and treble levels, and measures how
+  strongly new sounds are starting.
+- `BeatTracker.swift` finds the tempo from the last few seconds of those, then predicts the next beats.
+  It needs about 3 seconds to lock on, and can sit on the off-beat in songs with an unusual rhythm.
+- `AlbumColors.swift` picks the strongest distinct hues from the cover.
+- `GlowRenderer.swift` draws the light with a Metal shader in a transparent, click-through window.
+
+## Development
+
+```sh
+swift test                                             # beat detection and colour picking
+open -n dist/Afterglow.app --args --demo               # a made-up beat, no audio needed
+open -n dist/Afterglow.app --args --app com.apple.Music  # follow another app's audio
+scripts/screenshots.sh                                 # redraw the images above (needs ffmpeg)
+log stream --level debug --predicate 'subsystem == "wtf.cryo.afterglow"'
+```
