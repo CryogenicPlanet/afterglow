@@ -39,8 +39,9 @@ enum Preview {
     private static func run(
         _ palette: Palette, on screen: Screen, ticks: ClosedRange<Int>, file: (Int) -> URL?
     ) throws {
-        let state = GlowState()
-        state.palette = palette
+        let settings = Settings(store: nil)
+        settings.palette = palette
+        let state = GlowState(settings: settings)
         let dt: Float = 1 / 60
         for tick in 0...ticks.upperBound {
             state.advance(levels(at: Float(tick) * dt, dt: dt), dt: dt)

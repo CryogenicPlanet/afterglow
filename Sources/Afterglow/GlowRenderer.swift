@@ -17,6 +17,7 @@ struct GlowUniforms {
     var visibility: Float = 0
     var topRadius: Float = 0
     var brightness: Float = 1
+    var thickness: Float = 1
 }
 
 @MainActor
@@ -67,6 +68,7 @@ final class GlowRenderer {
         float2 notch;
         float tail, length, bass, high;
         float hit, visibility, topRadius, brightness;
+        float thickness;
     };
 
     struct Vertex { float4 position [[position]]; float2 uv; };
@@ -104,7 +106,7 @@ final class GlowRenderer {
         }
         // Keep the band the same apparent size on a big external display.
         float scale = max(1.0, u.size.y / 1117.0);
-        float width = (5.0 + 7.0 * u.bass + 5.0 * u.hit) * scale;
+        float width = (5.0 + 7.0 * u.bass + 5.0 * u.hit) * scale * u.thickness;
         if (d < -1.0 || d > width * 14 || u.visibility < 0.002) return float4(0);
         d = max(d, 0.0);
 

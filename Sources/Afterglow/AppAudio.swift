@@ -49,7 +49,8 @@ final class AppAudio {
         }
     }
 
-    func latest() -> [Float]? { session?.ring.latest() }
+    /// The newest window of samples, or an older one if `delay` seconds is given.
+    func latest(delay: Float) -> [Float]? { session?.ring.latest(delay: Int(delay * sampleRate)) }
 
     func stop() {
         session?.stop()
@@ -77,10 +78,11 @@ final class AppAudio {
 
 struct AudioError: Error { let status: OSStatus }
 
-/// The last window of mono samples, written by the audio thread and read by the UI.
+/// The last half second or so of mono samples, written by the audio thread and read by the UI.
 final class SampleRing: Sendable {
+    private static let capacity = BeatAnalyzer.windowSize + 32_768
     private struct State {
-        var samples = [Float](repeating: 0, count: BeatAnalyzer.windowSize)
+        var samples = [Float](repeating: 0, count: SampleRing.capacity)
         var next = 0
         var heardSound = false
     }
@@ -99,14 +101,18 @@ final class SampleRing: Sendable {
                 var sum: Float = 0
                 for channel in 0..<channels { sum += input[frame * channels + channel] }
                 state.samples[state.next] = sum / Float(channels)
-                state.next = (state.next + 1) % BeatAnalyzer.windowSize
+                state.next = (state.next + 1) % Self.capacity
                 if abs(sum) > 1e-5 { state.heardSound = true }
             }
         }
     }
 
-    func latest() -> [Float] {
-        state.withLock { Array($0.samples[$0.next...] + $0.samples[..<$0.next]) }
+    func latest(delay: Int) -> [Float] {
+        let back = BeatAnalyzer.windowSize + min(max(0, delay), Self.capacity - BeatAnalyzer.windowSize)
+        return state.withLock { state in
+            let start = state.next - back + Self.capacity
+            return (0..<BeatAnalyzer.windowSize).map { state.samples[(start + $0) % Self.capacity] }
+        }
     }
 
     func takeHeardSound() -> Bool {

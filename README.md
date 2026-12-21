@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" alt="">
+
 # Afterglow
 
 A band of light that runs around the edge of your Mac's screen, and its notch, in time with Spotify.
@@ -27,7 +29,17 @@ open dist/Afterglow.app
 Play something in Spotify. The first time, macOS may ask to let Afterglow capture audio (for the beat)
 and control Spotify (to look up the album cover). Audio is analysed in memory and never saved.
 
-Colours, brightness and on/off are in the menu bar. Spotify has to be playing on this Mac: when it's
+## Settings
+
+<img src="docs/settings.png" width="326" alt="The settings panel, with colour swatches and sliders">
+
+Click the notched-screen icon in the menu bar. If your menu bar is full, or an app like Bartender hides
+the icon, open Afterglow again and the panel appears. With nothing playing, the panel runs a preview
+beat so you can see your changes.
+
+If the light runs ahead of Bluetooth headphones or speakers, raise **Delay**.
+
+Spotify has to be playing on this Mac: when it's
 casting to another device there is no audio here to follow.
 
 ## How it works
@@ -46,6 +58,7 @@ casting to another device there is no audio here to follow.
 swift test                                             # beat detection and colour picking
 open -n dist/Afterglow.app --args --demo               # a made-up beat, no audio needed
 open -n dist/Afterglow.app --args --app com.apple.Music  # follow another app's audio
-scripts/screenshots.sh                                 # redraw the images above (needs ffmpeg)
+swift scripts/icon.swift AppIcon.iconset               # redraw the icon (then iconutil -c icns)
+scripts/screenshots.sh                                 # redraw the glow images (needs ffmpeg)
 log stream --level debug --predicate 'subsystem == "wtf.cryo.afterglow"'
 ```

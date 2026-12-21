@@ -23,31 +23,31 @@ enum Palette: String, CaseIterable {
 /// Owns the music state every screen draws from.
 @MainActor
 final class GlowState {
-    var enabled = true
-    /// A fixed palette, or nil to take the colours from the album cover.
-    var palette: Palette?
-    var albumColors: [SIMD3<Float>]?
-    var brightness: Float = 1
+    private let settings: Settings
+
+    init(settings: Settings) { self.settings = settings }
+
     private(set) var uniforms = GlowUniforms(colors: Palette.ember.colors)
 
     /// Advances one frame. `levels` is nil when nothing is playing, which fades the glow out.
     func advance(_ levels: Levels?, dt: Float) {
         let level = levels ?? Levels()
-        let target: Float = enabled && levels != nil ? 1 : 0
+        let target: Float = settings.enabled && levels != nil ? 1 : 0
         uniforms.visibility += (target - uniforms.visibility) * min(1, dt / (target > 0 ? 0.35 : 0.9))
-        uniforms.hit = level.beat ? 1 : uniforms.hit * exp(-dt * 7)
-        uniforms.bass = level.bass
+        uniforms.hit = level.beat ? settings.punch : uniforms.hit * exp(-dt * 7)
+        uniforms.bass = level.bass * settings.punch
         uniforms.high = level.high
         // The arc orbits the screen, stretching with the bass and lunging forward on each beat.
         let length = 0.40 + 0.38 * level.bass + 0.12 * level.mid
         uniforms.length += (length - uniforms.length) * min(1, dt / (length > uniforms.length ? 0.06 : 0.35))
         let speed = 0.05 + 0.14 * level.mid + 0.55 * uniforms.hit
-        uniforms.tail = (uniforms.tail + dt * speed).truncatingRemainder(dividingBy: 1)
-        uniforms.brightness = brightness
+        uniforms.tail = (uniforms.tail + dt * speed * settings.movement).truncatingRemainder(dividingBy: 1)
+        uniforms.brightness = settings.brightness
+        uniforms.thickness = settings.thickness
 
-        let goal = if let palette {
+        let goal = if let palette = settings.palette {
             palette.colors
-        } else if let album = albumColors, album.count == 4 {
+        } else if let album = settings.albumColors, album.count == 4 {
             (SIMD4(album[0], 1), SIMD4(album[1], 1), SIMD4(album[2], 1), SIMD4(album[3], 1))
         } else {
             Palette.moon.colors
