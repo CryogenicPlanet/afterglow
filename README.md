@@ -19,7 +19,7 @@ Try it in your browser at [afterglow.slop.cryo.wtf](https://afterglow.slop.cryo.
 
 ## Install
 
-You need macOS 15 or later, on Apple silicon or Intel.
+You need macOS 15 or later and a Mac with Apple silicon.
 
 1. [Download Afterglow.dmg](https://github.com/CryogenicPlanet/afterglow/releases/latest/download/Afterglow.dmg) and drag the app into Applications.
 2. Open it. Apple hasn't notarized it, so macOS blocks the first launch. To allow it, open System Settings, then
