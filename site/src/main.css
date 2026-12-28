@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist Mono"; font-weight: 500; src: url("/fonts/geist-mono-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+
+/* The one accent is whatever colour the light is. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #ff8a63; }
+
+@theme {
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --color-night: #0d0b12;
+  --color-rule: #2a2534;
+  --color-ink: #efe6dd;
+  --color-soft: #a89fac;
+  --color-faint: #857d90;
+  --color-accent: var(--accent);
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; transition: --accent 1s linear; background: #0d0b12; }
+  body { @apply bg-night font-mono text-[14px] leading-relaxed text-soft antialiased; }
+  h1, h2 { @apply font-serif font-normal text-ink; text-wrap: balance; letter-spacing: -0.02em; }
+  p, dd { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; transition: none; } }
+}
+
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  &:hover { text-decoration-color: currentColor; }
+}
+@utility wrap { @apply mx-auto w-full max-w-[1240px] px-7 sm:px-14; }
+@utility claim { @apply text-[clamp(38px,5vw,68px)] leading-[1.0]; }

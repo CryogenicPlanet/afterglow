@@ -4,6 +4,8 @@
 
 A band of light that runs around the edge of your Mac's screen, and its notch, in time with Spotify.
 
+Try it in your browser at [afterglow.slop.cryo.wtf](https://afterglow.slop.cryo.wtf).
+
 ![The glow moving around a MacBook screen](docs/glow.gif)
 
 - Listens to Spotify's own audio output, so notifications and videos don't set it off.
@@ -62,3 +64,7 @@ swift scripts/icon.swift AppIcon.iconset               # redraw the icon (then i
 scripts/screenshots.sh                                 # redraw the glow images (needs ffmpeg)
 log stream --level debug --predicate 'subsystem == "wtf.cryo.afterglow"'
 ```
+
+The website is in `site/`, with its own copy of the shader and beat tracker. To work on it, run `pnpm install` and
+`pnpm dev` there, and `vercel deploy --prod` to publish. The music, `site/public/mix/mix.mp3`, isn't in git:
+it's the mini mix from the Booth website, and a deploy without it has no sound.
