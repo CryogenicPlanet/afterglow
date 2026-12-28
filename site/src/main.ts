@@ -81,18 +81,6 @@ find("#palettes", HTMLElement).append(...paletteButtons.map(({ button }) => butt
 
 for (const button of document.querySelectorAll("[data-play]")) button.addEventListener("click", () => player.toggle())
 
-const copy = find("#copy", HTMLButtonElement)
-copy.addEventListener("click", () => {
-  const say = (text: string): void => {
-    copy.textContent = text
-    setTimeout(() => (copy.textContent = "Copy commands"), 2000)
-  }
-  navigator.clipboard.writeText(find("#commands", HTMLElement).textContent ?? "").then(
-    () => say("Copied"),
-    () => say("Couldn't copy"),
-  )
-})
-
 /** Brings everything outside the canvases in line with the player and the chosen light. */
 function refresh(): void {
   const { playing } = player

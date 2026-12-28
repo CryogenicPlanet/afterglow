@@ -17,9 +17,15 @@ Try it in your browser at [afterglow.slop.cryo.wtf](https://afterglow.slop.cryo.
 
 *Both images are drawn by the app's own shader on a plain backdrop, with a made-up 120 BPM beat.*
 
-## Run it
+## Install
 
-You need macOS 15 or later and Xcode.
+You need macOS 15 or later, on Apple silicon or Intel.
+
+1. [Download Afterglow.dmg](https://github.com/CryogenicPlanet/afterglow/releases/latest/download/Afterglow.dmg) and drag the app into Applications.
+2. Open it. Apple hasn't notarized it, so macOS blocks the first launch. To allow it, open System Settings, then
+   Privacy & Security, and choose **Open Anyway**.
+
+Or build it from source with Xcode:
 
 ```sh
 git clone https://github.com/CryogenicPlanet/afterglow
@@ -61,6 +67,7 @@ swift test                                             # beat detection and colo
 open -n dist/Afterglow.app --args --demo               # a made-up beat, no audio needed
 open -n dist/Afterglow.app --args --app com.apple.Music  # follow another app's audio
 swift scripts/icon.swift AppIcon.iconset               # redraw the icon (then iconutil -c icns)
+scripts/release.sh                                     # build dist/Afterglow.dmg for a GitHub release
 scripts/screenshots.sh                                 # redraw the glow images (needs ffmpeg)
 log stream --level debug --predicate 'subsystem == "wtf.cryo.afterglow"'
 ```

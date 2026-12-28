@@ -42,7 +42,7 @@
       <p class="mt-6 max-w-[50ch] text-ink/80">Afterglow runs a band of light around the edge of your Mac's screen, and its notch, in time with Spotify. Press play and it runs around this window too.</p>
       <div class="mt-8 flex flex-wrap gap-3 text-[13px]">
         <button type="button" data-play class="min-w-[9.5rem] bg-ink px-4 py-2.5 text-night transition-[background-color] hover:bg-white"><span data-play-label>Play the mix</span></button>
-        <a href="#build" class="border border-ink/30 px-4 py-2.5 text-ink transition-[border-color] hover:border-ink">Put it on your Mac</a>
+        <a href="#install" class="border border-ink/30 px-4 py-2.5 text-ink transition-[border-color] hover:border-ink">Put it on your Mac</a>
       </div>
       <p id="trouble" class="mt-4 text-accent" role="status"></p>
     </div>
@@ -84,19 +84,20 @@
     </div>
   </section>
 
-  <section id="build" class="scroll-mt-16 pt-28 sm:pt-40">
+  <section id="install" class="scroll-mt-16 pt-28 sm:pt-40">
     <div class="wrap grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
       <div>
         <h2 class="claim max-w-[10ch]">Put it on your Mac</h2>
-        <p class="mt-6 max-w-[44ch]">There's no download yet. You build it from source with Xcode, then play something in Spotify.</p>
-        <pre id="commands" class="mt-8 overflow-x-auto border-y border-rule py-5 text-[13px] leading-7 text-ink">git clone https://github.com/CryogenicPlanet/afterglow
-cd afterglow
-scripts/build.sh
-open dist/Afterglow.app</pre>
-        <button id="copy" type="button" class="link mt-4 min-w-28 text-left text-[13px] text-ink">Copy commands</button>
+        <a href="https://github.com/CryogenicPlanet/afterglow/releases/latest/download/Afterglow.dmg" class="mt-8 inline-block bg-ink px-4 py-2.5 text-[13px] text-night transition-[background-color] hover:bg-white">Download Afterglow.dmg</a>
+        <ol class="mt-8 max-w-[46ch] list-decimal space-y-3 pl-6 marker:text-accent">
+          <li>Drag Afterglow into Applications and open it.</li>
+          <li>Apple hasn't notarized it, so macOS blocks the first launch. Open System Settings, then Privacy &amp; Security, and choose Open Anyway.</li>
+          <li>Play something in Spotify.</li>
+        </ol>
+        <p class="mt-8 text-[13px]">Or <a class="link text-ink" href="https://github.com/CryogenicPlanet/afterglow#install">build it from source</a>.</p>
       </div>
       <dl class="divide-y divide-rule self-end border-y border-rule">
-        <div class="grid gap-x-4 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)]"><dt class="text-[13px] text-faint">needs</dt><dd class="text-ink">macOS 15 or later, and Xcode</dd></div>
+        <div class="grid gap-x-4 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)]"><dt class="text-[13px] text-faint">needs</dt><dd class="text-ink">macOS 15 or later, on Apple silicon or Intel</dd></div>
         <div class="grid gap-x-4 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)]"><dt class="text-[13px] text-faint">hears</dt><dd class="text-ink">Only Spotify, so notifications and videos don't set it off</dd></div>
         <div class="grid gap-x-4 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)]"><dt class="text-[13px] text-faint">keeps</dt><dd class="text-ink">Nothing. Audio is analysed in memory and never saved</dd></div>
         <div class="grid gap-x-4 py-3.5 sm:grid-cols-[7rem_minmax(0,1fr)]"><dt class="text-[13px] text-faint">asks for</dt><dd class="text-ink">Permission to capture audio, for the beat, and to ask Spotify for the cover</dd></div>
